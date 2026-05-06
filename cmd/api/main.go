@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"log"
 	"log/slog"
 	"net/http"
 	"os"
@@ -16,5 +17,8 @@ import (
 )
 
 func main() {
-    _ = godotenv.Load()
+    if err := godotenv.Load(); err != nil {
+        log.Printf("Warning: Could not load .env file: %v", err)
+    }
+    
 }
